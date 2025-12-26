@@ -1,0 +1,606 @@
+
+.container {
+    width: 100%;
+    padding: 0 15px;
+    margin: 0 auto;
+}
+
+/* Глобальные стили для мобильной навигации */
+.hamburger-menu {
+    display: none; /* Скрыто по умолчанию */
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 5px;
+    min-height: 44px;
+    min-width: 44px;
+}
+
+.mobile-nav {
+    display: none; /* Скрыто по умолчанию */
+}
+
+.mobile-overlay {
+    display: none;
+}
+
+/* Utility классы */
+.mobile-only {
+    display: none;
+}
+
+.desktop-only {
+    display: block;
+}
+
+/* Touch-friendly для всех устройств */
+button, 
+.btn, 
+a, 
+.nav-links a,
+.card-btn,
+.filter-select,
+.search-box,
+.notification,
+.avatar {
+    min-height: 44px;
+    min-width: 44px;
+}
+
+/* ===== МЕДИА-ЗАПРОСЫ ===== */
+
+/* Extra small devices (phones, less than 576px) */
+@media (max-width: 575.98px) {
+    /* Global adjustments */
+    .container {
+        padding: 0 10px;
+    }
+    
+    /* Header mobile adjustments */
+    header {
+        padding: 10px 0;
+    }
+    
+    .header-content {
+        flex-direction: column;
+        gap: 15px;
+        padding: 0 10px;
+    }
+    
+    .logo span {
+        font-size: 1.2rem;
+    }
+    
+    /* Десктопную навигацию скрываем */
+    .nav-links {
+        display: none;
+    }
+    
+    /* Показываем мобильную навигацию */
+    .hamburger-menu {
+        display: block;
+    }
+    
+    .mobile-nav {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        width: 80%;
+        max-width: 300px;
+        height: 100vh;
+        background: #1e293b;
+        z-index: 1000;
+        transition: left 0.3s ease;
+        padding: 20px;
+        overflow-y: auto;
+        display: block; /* Важно: показываем элемент */
+    }
+    
+    .mobile-nav.active {
+        left: 0;
+    }
+    
+    .mobile-nav-close {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: none;
+        border: none;
+        color: white;
+        font-size: 1.5rem;
+        cursor: pointer;
+        min-height: 44px;
+        min-width: 44px;
+    }
+    
+    .mobile-nav-links {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        margin-top: 40px;
+    }
+    
+    .mobile-nav-links a {
+        color: white;
+        text-decoration: none;
+        padding: 12px 15px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        transition: background-color 0.3s;
+        min-height: 44px;
+    }
+    
+    .mobile-nav-links a:hover {
+        background-color: #0f172a;
+    }
+    
+    .mobile-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        z-index: 999;
+    }
+    
+    .mobile-overlay.active {
+        display: block;
+    }
+    
+    .user-actions {
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+    }
+    
+    .search-box {
+        flex: 1;
+    }
+    
+    .search-box input {
+        font-size: 0.9rem;
+    }
+    
+    .notification, .avatar {
+        width: 40px;
+        height: 40px;
+    }
+    
+    /* Hero section mobile */
+    .hero {
+        padding: 20px 15px;
+        margin: 15px 0;
+    }
+    
+    .hero-content h1 {
+        font-size: 1.8rem;
+    }
+    
+    .hero-content p {
+        font-size: 1rem;
+        margin: 10px 0;
+    }
+    
+    .hero-buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .hero-buttons .btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    /* Main content layout */
+    .main-content {
+        flex-direction: column;
+    }
+    
+    .sidebar {
+        width: 100%;
+        margin-bottom: 20px;
+        order: 2;
+    }
+    
+    .content-area {
+        width: 100%;
+        order: 1;
+    }
+    
+    /* Catalog adjustments */
+    .catalog-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+    
+    .catalog-controls {
+        justify-content: center;
+    }
+    
+    .quick-filters {
+        overflow-x: auto;
+        padding: 10px 0;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none; /* Firefox */
+    }
+    
+    .quick-filters::-webkit-scrollbar {
+        display: none; /* Chrome, Safari */
+    }
+    
+    .quick-filter-btn {
+        white-space: nowrap;
+    }
+    
+    .catalog-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+    
+    .anime-card, .manga-card {
+        max-width: 100%;
+    }
+    
+    .card-image {
+        height: 200px;
+    }
+    
+    /* Footer mobile */
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+    
+    .footer-column {
+        text-align: center;
+    }
+    
+    .social-links {
+        justify-content: center;
+    }
+    
+    /* Profile page mobile */
+    .profile-header {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+    
+    .profile-avatar-large {
+        width: 120px;
+        height: 120px;
+        margin: 0 auto 20px;
+    }
+    
+    .profile-actions {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    .profile-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .profile-tabs {
+        flex-direction: column;
+    }
+    
+    .profile-tab {
+        width: 100%;
+    }
+    
+    /* Forum mobile */
+    .forum-categories {
+        grid-template-columns: 1fr;
+    }
+    
+    .thread-header {
+        display: none;
+    }
+    
+    .thread-item {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+    
+    .thread-stats {
+        display: flex;
+        gap: 15px;
+        margin-top: 10px;
+        font-size: 0.85rem;
+    }
+    
+    .new-thread-btn {
+        bottom: 20px;
+        right: 20px;
+        width: 50px;
+        height: 50px;
+        font-size: 1.3rem;
+    }
+    
+    /* Reader adjustments */
+    .manga-reader-preview, 
+    .manga-reader-preview iframe {
+        height: 60vh;
+        margin: 15px 0;
+    }
+    
+    .reader-controls {
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+    
+    /* Login page mobile */
+    .auth-container {
+        flex-direction: column;
+        min-height: 100vh;
+    }
+    
+    .auth-card {
+        width: 100%;
+        border-radius: 0;
+        padding: 30px 20px;
+    }
+    
+    .auth-side {
+        display: none;
+    }
+    
+    /* Modal adjustments */
+    .modal-content {
+        margin: 10px;
+        width: calc(100% - 20px);
+    }
+    
+    /* Utility classes */
+    .mobile-only {
+        display: block;
+    }
+    
+    .desktop-only {
+        display: none;
+    }
+    
+    /* Safe area insets */
+    .safe-area-padding {
+        padding-left: env(safe-area-inset-left);
+        padding-right: env(safe-area-inset-right);
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+}
+
+/* Small devices (landscape phones, 576px and up) */
+@media (min-width: 576px) {
+    .container {
+        padding: 0 15px;
+        max-width: 540px;
+    }
+    
+    .catalog-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+    }
+    
+    .profile-stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .manga-reader-preview, 
+    .manga-reader-preview iframe {
+        height: 70vh;
+    }
+    
+    .hero-buttons {
+        flex-wrap: wrap;
+    }
+    
+    .hero-buttons .btn {
+        flex: 1;
+        min-width: 150px;
+    }
+    
+    /* Возвращаем десктопную навигацию */
+    .nav-links {
+        display: flex;
+    }
+    
+    .hamburger-menu {
+        display: none;
+    }
+    
+    .mobile-nav {
+        display: none;
+    }
+}
+
+/* Medium devices (tablets, 768px and up) */
+@media (min-width: 768px) {
+    .container {
+        padding: 0 20px;
+        max-width: 720px;
+    }
+    
+    .nav-links a {
+        padding: 12px 10px;
+        font-size: 0.9rem;
+    }
+    
+    .catalog-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    
+    .main-content {
+        display: flex;
+        gap: 20px;
+    }
+    
+    .sidebar {
+        width: 250px;
+    }
+    
+    .content-area {
+        width: calc(100% - 270px);
+    }
+    
+    .forum-categories {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Large devices (desktops, 992px and up) */
+@media (min-width: 992px) {
+    .container {
+        max-width: 960px;
+        padding: 0 20px;
+    }
+    
+    .catalog-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    
+    .forum-categories {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Extra large devices (large desktops, 1200px and up) */
+@media (min-width: 1200px) {
+    .container {
+        max-width: 1140px;
+    }
+    
+    .catalog-grid {
+        grid-template-columns: repeat(5, 1fr);
+    }
+}
+
+/* ===== СПЕЦИАЛЬНЫЕ МЕДИА-ЗАПРОСЫ ===== */
+
+/* Touch-friendly improvements */
+@media (hover: none) and (pointer: coarse) {
+    /* Remove hover effects on touch devices */
+    .anime-card:hover,
+    .manga-card:hover,
+    .friend-card:hover {
+        transform: none;
+    }
+    
+    /* Show card actions always on mobile */
+    .card-actions {
+        opacity: 1 !important;
+    }
+    
+    /* Prevent text selection on interactive elements */
+    button, 
+    .btn, 
+    .card-btn,
+    .nav-links a {
+        user-select: none;
+        -webkit-user-select: none;
+    }
+    
+    /* Touch feedback */
+    button:active,
+    .btn:active,
+    .card-btn:active,
+    .nav-links a:active {
+        opacity: 0.8;
+        transform: scale(0.98);
+    }
+}
+
+/* Landscape orientation improvements */
+@media (max-height: 600px) and (orientation: landscape) {
+    .hero {
+        padding: 15px;
+        min-height: auto;
+    }
+    
+    .hero-content h1 {
+        font-size: 1.5rem;
+    }
+    
+    .manga-reader-preview, 
+    .manga-reader-preview iframe {
+        height: 50vh;
+    }
+}
+
+/* High DPI screens */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .logo,
+    .card-image,
+    .profile-avatar-large,
+    .friend-avatar {
+        image-rendering: -webkit-optimize-contrast;
+        image-rendering: crisp-edges;
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --text-color: #e2e8f0;
+        --bg-color: #0f172a;
+        --card-bg: #1e293b;
+        --border-color: #334155;
+    }
+}
+
+/* Print styles */
+@media print {
+    header,
+    footer,
+    .sidebar,
+    .hero-buttons,
+    .reader-controls,
+    .new-thread-btn {
+        display: none !important;
+    }
+    
+    body {
+        background: white !important;
+        color: black !important;
+    }
+    
+    .container {
+        width: 100%;
+        max-width: none;
+        padding: 0;
+    }
+    
+    .content-area {
+        width: 100%;
+    }
+}
+
+/* Improved scrolling on iOS */
+.scroll-fix {
+    -webkit-overflow-scrolling: touch;
+}
